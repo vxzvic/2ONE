@@ -37,6 +37,11 @@ const MEMORIES = [
       { src: "assets/memories/ccs-days-2026/ccs-days-2026.mp4", poster: "assets/memories/ccs-days-2026/ccs-days-2026-poster.jpg" },
       { src: "assets/memories/ccs-days-2026/ccs-days-2026-2.mp4", poster: "assets/memories/ccs-days-2026/ccs-days-2026-2-poster.jpg" },
     ] },
+  { title: "CCS Days Awarding 2026", date: "2026", tag: "Awards",
+    caption: "Medals, certificates, and big smiles. 2ONE brought home recognition at CCS Days.",
+    images: [
+      "assets/memories/ccs-days-awarding-2026/ccs-awarding-1.jpg",
+    ] },
   { title: "Sem 1 Final Exam Season", date: "1st Sem 2026", tag: "Academics",
     caption: "We survived finals, together. One last class photo before the break.",
     images: [
@@ -64,11 +69,6 @@ const MEMORIES = [
       "assets/memories/foundation-day-2026/fd-3.jpg",
       "assets/memories/foundation-day-2026/fd-4.jpg",
     ] },
-  { title: "CCS Days Awarding 2025", date: "2025", tag: "Awards",
-    caption: "Medals, certificates, and big smiles. 2ONE brought home recognition at CCS Days.",
-    images: [
-      "assets/memories/ccs-days-awarding-2025/ccs-1.jpg",
-    ] },
   { title: "Finals Arnis Performance", date: "December 2025", tag: "PATHFIT",
     caption: "Sticks up, 2ONE! Our PATHFIT finals Arnis performance.",
     images: [
@@ -82,8 +82,8 @@ const MEMORIES = [
 /* ---------- ACCOMPLISHMENTS ----------
    icon: any emoji or symbol                                         */
 const ACCOMPLISHMENTS = [
-  { date: "2025", icon: "🪐", title: "2ONE Is Born",               desc: "BSIS 2-1 officially formed its identity as 2ONE with a brand-new cosmic look." },
-  { date: "2025", icon: "⭐", title: "Class Officers Elected",     desc: "Nine officers were elected to lead the section for A.Y. 2025–2026." },
+  { date: "2026", icon: "🪐", title: "2ONE Is Born",               desc: "BSIS 2-1 officially formed its identity as 2ONE with a brand-new cosmic look." },
+  { date: "2026", icon: "⭐", title: "Class Officers Elected",     desc: "Nine officers were elected to lead the section for A.Y. 2026–2027." },
   { date: "TBA",  icon: "🏆", title: "Your Next Achievement",      desc: "Add competition wins, awards, dean's listers, and project milestones here." },
   { date: "TBA",  icon: "💡", title: "Capstone-Ready Systems",     desc: "Showcase the systems and projects the section builds this year." },
 ];
