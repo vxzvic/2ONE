@@ -196,7 +196,7 @@
       </div>
     </div>`).join("");
 
-  /* ---------- events + countdown ---------- */
+  /* ---------- events + graduation countdown ---------- */
   const now = new Date();
   const parsed = EVENTS.map((e) => ({ ...e, d: new Date(e.date + "T00:00:00") })).sort((a, b) => a.d - b.d);
   $("#eventsGrid").innerHTML = parsed.map((e) => `
@@ -208,19 +208,26 @@
         <p>${esc(e.desc)}</p>
       </div>
     </article>`).join("");
-  const next = parsed.find((e) => e.d > now);
+  $("#eventsGrid").hidden = !parsed.length;
+
   const cd = $("#countdown");
-  if (!next) { cd.innerHTML = `<h3>No upcoming events yet — stay tuned ✦</h3>`; }
-  else {
-    cd.innerHTML = `<p class="eyebrow">Next launch</p><h3>${esc(next.title)}</h3><div class="cd-units" id="cdUnits"></div>`;
-    const tick = () => {
-      const diff = Math.max(0, next.d - new Date());
-      const u = [["Days", 864e5], ["Hours", 36e5], ["Minutes", 6e4], ["Seconds", 1e3]];
-      let rem = diff;
-      $("#cdUnits").innerHTML = u.map(([label, ms]) => { const v = Math.floor(rem / ms); rem -= v * ms; return `<div class="cd-unit"><b>${String(v).padStart(2, "0")}</b><small>${label}</small></div>`; }).join("");
-    };
-    tick(); setInterval(tick, 1000);
-  }
+  const grad = new Date(`${GRADUATION.date}T${GRADUATION.time || "00:00"}:00+08:00`); // Philippine time
+  const gradLabel = grad.toLocaleDateString("en", { month: "long", day: "numeric", year: "numeric", timeZone: "Asia/Manila" });
+  cd.innerHTML = `<p class="eyebrow">Countdown to graduation</p><h3>${esc(GRADUATION.title)}</h3>
+    <div class="cd-units" id="cdUnits"></div><p class="cd-date">🎓 ${esc(gradLabel)}</p>`;
+  const units = [["Days", 864e5], ["Hours", 36e5], ["Minutes", 6e4], ["Seconds", 1e3]];
+  const tick = () => {
+    let rem = grad - new Date();
+    if (rem <= 0) {
+      cd.innerHTML = `<p class="eyebrow">Mission complete</p><h3>Congratulations, 2ONE Class of 2029! 🎓✦</h3>`;
+      clearInterval(timer); return;
+    }
+    $("#cdUnits").innerHTML = units.map(([label, ms]) => {
+      const v = Math.floor(rem / ms); rem -= v * ms;
+      return `<div class="cd-unit"><b>${String(v).padStart(2, "0")}</b><small>${label}</small></div>`;
+    }).join("");
+  };
+  const timer = setInterval(tick, 1000); tick();
 
   /* ---------- freedom wall ---------- */
   const KEY = "2one-wall";

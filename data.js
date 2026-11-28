@@ -101,10 +101,17 @@ const ACCOMPLISHMENTS = [
     desc: "Every Systems Analysis and Design (SAD) group in the section successfully defended their project." },
 ];
 
+/* ---------- GRADUATION COUNTDOWN ----------
+   The countdown in the Events section counts down to this moment.
+   date: "YYYY-MM-DD", time: "HH:MM" (24-hour, Philippine time)
+   Update it once the official graduation date is announced.          */
+const GRADUATION = {
+  title: "2ONE Graduation · Class of 2029",
+  date: "2029-06-30",
+  time: "08:00",
+};
+
 /* ---------- EVENTS ----------
-   date: "YYYY-MM-DD". The nearest future event gets the countdown.  */
-const EVENTS = [
-  { date: "2026-12-18", title: "Section Christmas Party", place: "Classroom",   desc: "Exchange gifts, food, and good vibes." },
-  { date: "2027-01-05", title: "Classes Resume",          place: "Campus",      desc: "Back to orbit for the new year." },
-  { date: "2027-03-15", title: "Systems Project Showcase",place: "TBA",         desc: "Present our builds to the department." },
-];
+   Event cards shown under the countdown. Leave the list empty to show none.
+   Example: { date: "2027-03-15", title: "Project Showcase", place: "Campus", desc: "..." } */
+const EVENTS = [];
