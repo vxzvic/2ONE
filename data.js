@@ -25,6 +25,14 @@ const OFFICERS = [
            the card opens all of them in a swipeable gallery
    tag:    used for the filter buttons                                     */
 const MEMORIES = [
+  { title: "URS Foundation Day 2026", date: "2026", tag: "Events",
+    caption: "Rain or shine, 2ONE shows up. Celebrating URS Foundation Day together.",
+    images: [
+      "assets/memories/foundation-day-2026/fd-1.jpg",
+      "assets/memories/foundation-day-2026/fd-2.jpg",
+      "assets/memories/foundation-day-2026/fd-3.jpg",
+      "assets/memories/foundation-day-2026/fd-4.jpg",
+    ] },
   { title: "Finals Arnis Performance", date: "December 2025", tag: "PATHFIT",
     caption: "Sticks up, 2ONE! Our PATHFIT finals Arnis performance.",
     images: [
