@@ -25,6 +25,11 @@ const OFFICERS = [
            the card opens all of them in a swipeable gallery
    tag:    used for the filter buttons                                     */
 const MEMORIES = [
+  { title: "Year End Party 2026", date: "2026", tag: "Bonding",
+    caption: "Good vibes under the sun to close out the year.",
+    images: [
+      "assets/memories/year-end-party-2026/yep-1.jpg",
+    ] },
   { title: "URS Foundation Day 2026", date: "2026", tag: "Events",
     caption: "Rain or shine, 2ONE shows up. Celebrating URS Foundation Day together.",
     images: [
