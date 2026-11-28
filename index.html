@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2ONE · BSIS 2-1</title>
+  <meta name="description" content="2ONE — the official page of BSIS 2-1, A.Y. 2025–2026." />
+  <link rel="icon" href="assets/logo-small.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav-brand">
+      <img src="assets/logo-small.png" alt="2ONE" />
+      <span>BSIS 2-1</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#officers">Officers</a>
+      <a href="#memories">Memories</a>
+      <a href="#accomplishments">Accomplishments</a>
+      <a href="#events">Events</a>
+      <a href="#wall">Freedom Wall</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-orbit" aria-hidden="true">
+        <div class="orbit-ring"><span class="orbit-star"></span></div>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">Bachelor of Science in Information Systems</p>
+        <img class="hero-logo" src="assets/logo.png" alt="2ONE logo" />
+        <h1 class="sr-only">2ONE — BSIS 2-1</h1>
+        <p class="hero-tag">One section. One orbit. Infinite possibilities.</p>
+        <p class="hero-year">BSIS 2-1 &nbsp;·&nbsp; A.Y. 2025–2026</p>
+        <div class="hero-cta">
+          <a href="#officers" class="btn btn-primary">Meet the Officers</a>
+          <a href="#memories" class="btn btn-ghost">Our Memories</a>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <p class="eyebrow">Who we are</p>
+        <h2>Welcome to the <span class="glow">2ONE</span> Galaxy</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text glass reveal">
+          <p>
+            We are <strong>BSIS 2-1</strong> — a constellation of future systems thinkers, builders, and
+            dreamers. Like stars bound in a single orbit, each of us shines differently, but together we
+            form <strong>2ONE</strong>: second year, one section, one story.
+          </p>
+          <p>
+            This page is our little corner of the universe — a home for our officers, our memories, the
+            wins we’ve earned together, and everything still waiting for us beyond the horizon.
+          </p>
+        </div>
+        <div class="stats reveal">
+          <div class="stat glass"><span class="stat-num" data-count="2">0</span><span class="stat-label">Year Level</span></div>
+          <div class="stat glass"><span class="stat-num" data-count="9">0</span><span class="stat-label">Class Officers</span></div>
+          <div class="stat glass"><span class="stat-num" data-count="1">0</span><span class="stat-label">United Section</span></div>
+          <div class="stat glass"><span class="stat-num">∞</span><span class="stat-label">Possibilities</span></div>
+        </div>
+      </div>
+      <div class="values reveal">
+        <div class="value glass"><div class="value-icon">✦</div><h3>Unity</h3><p>Different orbits, one gravity. We move forward together.</p></div>
+        <div class="value glass"><div class="value-icon">✧</div><h3>Excellence</h3><p>We aim for the stars in every system we design and build.</p></div>
+        <div class="value glass"><div class="value-icon">✴</div><h3>Growth</h3><p>Every semester is a new light-year of learning.</p></div>
+      </div>
+    </section>
+
+    <!-- OFFICERS -->
+    <section class="section" id="officers">
+      <div class="section-head reveal">
+        <p class="eyebrow">A.Y. 2025–2026</p>
+        <h2>Class <span class="glow">Officers</span></h2>
+        <p class="section-sub">The guiding stars of 2ONE.</p>
+      </div>
+      <div class="officers-grid" id="officersGrid"></div>
+    </section>
+
+    <!-- MEMORIES -->
+    <section class="section" id="memories">
+      <div class="section-head reveal">
+        <p class="eyebrow">Captured light</p>
+        <h2>Our <span class="glow">Memories</span></h2>
+        <p class="section-sub">Moments frozen in time, orbiting forever.</p>
+      </div>
+      <div class="memory-filters reveal" id="memoryFilters"></div>
+      <div class="memories-grid" id="memoriesGrid"></div>
+    </section>
+
+    <!-- ACCOMPLISHMENTS -->
+    <section class="section" id="accomplishments">
+      <div class="section-head reveal">
+        <p class="eyebrow">Hall of stars</p>
+        <h2>Our <span class="glow">Accomplishments</span></h2>
+        <p class="section-sub">Milestones we reached together.</p>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="section" id="events">
+      <div class="section-head reveal">
+        <p class="eyebrow">On the horizon</p>
+        <h2>Upcoming <span class="glow">Events</span></h2>
+      </div>
+      <div class="countdown glass reveal" id="countdown"></div>
+      <div class="events-grid" id="eventsGrid"></div>
+    </section>
+
+    <!-- FREEDOM WALL -->
+    <section class="section" id="wall">
+      <div class="section-head reveal">
+        <p class="eyebrow">Send a signal</p>
+        <h2>Freedom <span class="glow">Wall</span></h2>
+        <p class="section-sub">Leave a message for the section. Notes are saved on this device.</p>
+      </div>
+      <form class="wall-form glass reveal" id="wallForm">
+        <input type="text" id="wallName" maxlength="40" placeholder="Your name (or stay anonymous)" />
+        <textarea id="wallMsg" maxlength="280" rows="3" placeholder="Write something nice…" required></textarea>
+        <div class="wall-actions">
+          <span class="char-count" id="charCount">0 / 280</span>
+          <button type="submit" class="btn btn-primary">Launch Message ✦</button>
+        </div>
+      </form>
+      <div class="wall-notes" id="wallNotes"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo-small.png" alt="2ONE" class="footer-logo" />
+    <p>BSIS 2-1 · A.Y. 2025–2026</p>
+    <p class="footer-quote">“We are all made of star stuff.”</p>
+    <a href="#home" class="back-top">Back to top ↑</a>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <figure>
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

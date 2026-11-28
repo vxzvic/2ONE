@@ -1,0 +1,196 @@
+/* 2ONE · BSIS 2-1 — interactions. Content lives in data.js. */
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const initials = (name) => name.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 1).concat(name.split(/\s+/).slice(-1).map((w) => w[0])).join("").toUpperCase();
+
+  /* ---------- twinkling starfield ---------- */
+  const canvas = $("#starfield");
+  const ctx = canvas.getContext("2d");
+  let stars = [];
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+    canvas.style.width = innerWidth + "px"; canvas.style.height = innerHeight + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.round((innerWidth * innerHeight) / 9000);
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+      r: Math.random() * 1.3 + 0.2, p: Math.random() * Math.PI * 2, s: Math.random() * 0.02 + 0.005,
+      v: Math.random() * 0.08 + 0.02,
+    }));
+  }
+  function draw() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const st of stars) {
+      st.p += st.s;
+      if (!reduceMotion) { st.y -= st.v; if (st.y < -2) st.y = innerHeight + 2; }
+      const a = 0.35 + Math.sin(st.p) * 0.35 + 0.3;
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(240,225,255,${a})`; ctx.fill();
+    }
+    if (Math.random() < 0.004 && !reduceMotion) shootingStar();
+    requestAnimationFrame(draw);
+  }
+  let shooters = [];
+  function shootingStar() { shooters.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight * 0.4, l: 0 }); }
+  const drawBase = draw;
+  function loop() {
+    // shooting stars drawn on top of the base frame
+    for (const s of shooters) {
+      s.l += 14;
+      const g = ctx.createLinearGradient(s.x + s.l, s.y + s.l * 0.45, s.x + s.l - 120, s.y + s.l * 0.45 - 54);
+      g.addColorStop(0, "rgba(255,255,255,.9)"); g.addColorStop(1, "rgba(214,184,255,0)");
+      ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.beginPath();
+      ctx.moveTo(s.x + s.l, s.y + s.l * 0.45); ctx.lineTo(s.x + s.l - 120, s.y + s.l * 0.45 - 54); ctx.stroke();
+    }
+    shooters = shooters.filter((s) => s.l < 700);
+    requestAnimationFrame(loop);
+  }
+  addEventListener("resize", resize);
+  resize(); drawBase(); loop();
+
+  /* ---------- nav ---------- */
+  const nav = $("#nav"), toggle = $("#navToggle"), links = $("#navLinks");
+  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 30), { passive: true });
+  toggle.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    toggle.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open);
+  });
+  links.addEventListener("click", (e) => {
+    if (e.target.tagName === "A") { links.classList.remove("open"); toggle.classList.remove("open"); }
+  });
+
+  /* ---------- officers ---------- */
+  $("#officersGrid").innerHTML = OFFICERS.map((o) => `
+    <article class="officer glass reveal">
+      <div class="officer-photo">
+        ${o.photo ? `<img src="${esc(o.photo)}" alt="${esc(o.name)}" loading="lazy" />` : `<div class="initials">${esc(initials(o.name))}</div>`}
+      </div>
+      <h3>${esc(o.name)}</h3>
+      <span class="role">${esc(o.role)}</span>
+    </article>`).join("");
+
+  /* ---------- memories ---------- */
+  const tags = ["All", ...new Set(MEMORIES.map((m) => m.tag))];
+  $("#memoryFilters").innerHTML = tags.map((t, i) => `<button class="chip${i ? "" : " active"}" data-tag="${esc(t)}">${esc(t)}</button>`).join("");
+  const media = (m) => m.image
+    ? `<img src="${esc(m.image)}" alt="${esc(m.title)}" loading="lazy" />`
+    : `<div class="placeholder"><div><span>✦</span>Add a photo</div></div>`;
+  $("#memoriesGrid").innerHTML = MEMORIES.map((m, i) => `
+    <article class="memory glass reveal" data-tag="${esc(m.tag)}" data-i="${i}">
+      <div class="memory-media">${media(m)}</div>
+      <div class="memory-body">
+        <div class="meta"><span>${esc(m.tag)}</span><span>${esc(m.date)}</span></div>
+        <h3>${esc(m.title)}</h3>
+        <p>${esc(m.caption)}</p>
+      </div>
+    </article>`).join("");
+  $("#memoryFilters").addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip"); if (!btn) return;
+    document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === btn));
+    document.querySelectorAll(".memory").forEach((m) => m.classList.toggle("hidden", btn.dataset.tag !== "All" && m.dataset.tag !== btn.dataset.tag));
+  });
+
+  /* lightbox */
+  const lb = $("#lightbox");
+  $("#memoriesGrid").addEventListener("click", (e) => {
+    const card = e.target.closest(".memory"); if (!card) return;
+    const m = MEMORIES[card.dataset.i];
+    $("#lightboxMedia").innerHTML = media(m);
+    $("#lightboxCaption").textContent = `${m.title} — ${m.caption}`;
+    lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
+  });
+  const closeLb = () => { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); };
+  $("#lightboxClose").addEventListener("click", closeLb);
+  lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
+
+  /* ---------- accomplishments ---------- */
+  $("#timeline").innerHTML = ACCOMPLISHMENTS.map((a) => `
+    <div class="tl-item reveal">
+      <div class="tl-dot">${esc(a.icon)}</div>
+      <div class="tl-card glass">
+        <span class="date">${esc(a.date)}</span>
+        <h3>${esc(a.title)}</h3>
+        <p>${esc(a.desc)}</p>
+      </div>
+    </div>`).join("");
+
+  /* ---------- events + countdown ---------- */
+  const now = new Date();
+  const parsed = EVENTS.map((e) => ({ ...e, d: new Date(e.date + "T00:00:00") })).sort((a, b) => a.d - b.d);
+  $("#eventsGrid").innerHTML = parsed.map((e) => `
+    <article class="event glass reveal${e.d < now ? " past" : ""}">
+      <div class="event-date"><b>${e.d.getDate()}</b><small>${e.d.toLocaleString("en", { month: "short" })}</small></div>
+      <div>
+        <h3>${esc(e.title)}</h3>
+        <span class="place">📍 ${esc(e.place)} · ${e.d.getFullYear()}</span>
+        <p>${esc(e.desc)}</p>
+      </div>
+    </article>`).join("");
+  const next = parsed.find((e) => e.d > now);
+  const cd = $("#countdown");
+  if (!next) { cd.innerHTML = `<h3>No upcoming events yet — stay tuned ✦</h3>`; }
+  else {
+    cd.innerHTML = `<p class="eyebrow">Next launch</p><h3>${esc(next.title)}</h3><div class="cd-units" id="cdUnits"></div>`;
+    const tick = () => {
+      const diff = Math.max(0, next.d - new Date());
+      const u = [["Days", 864e5], ["Hours", 36e5], ["Minutes", 6e4], ["Seconds", 1e3]];
+      let rem = diff;
+      $("#cdUnits").innerHTML = u.map(([label, ms]) => { const v = Math.floor(rem / ms); rem -= v * ms; return `<div class="cd-unit"><b>${String(v).padStart(2, "0")}</b><small>${label}</small></div>`; }).join("");
+    };
+    tick(); setInterval(tick, 1000);
+  }
+
+  /* ---------- freedom wall ---------- */
+  const KEY = "2one-wall";
+  const seed = [{ name: "2ONE", msg: "Welcome to our galaxy! Leave a message for the section ✦", t: Date.now(), seed: true }];
+  let notes;
+  try { notes = JSON.parse(localStorage.getItem(KEY)) || seed; } catch { notes = seed; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch {} };
+  function renderNotes() {
+    $("#wallNotes").innerHTML = notes.slice().reverse().map((n, ri) => {
+      const i = notes.length - 1 - ri;
+      return `<div class="note glass"><p>${esc(n.msg)}</p><footer><span>— ${esc(n.name || "Anonymous")}</span>${n.seed ? "" : `<button data-del="${i}" aria-label="Delete note">remove</button>`}</footer></div>`;
+    }).join("");
+  }
+  renderNotes();
+  const msg = $("#wallMsg");
+  msg.addEventListener("input", () => ($("#charCount").textContent = `${msg.value.length} / 280`));
+  $("#wallForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = msg.value.trim(); if (!text) return;
+    notes.push({ name: $("#wallName").value.trim(), msg: text, t: Date.now() });
+    save(); renderNotes(); e.target.reset(); $("#charCount").textContent = "0 / 280";
+  });
+  $("#wallNotes").addEventListener("click", (e) => {
+    const i = e.target.dataset.del; if (i === undefined) return;
+    notes.splice(Number(i), 1); save(); renderNotes();
+  });
+
+  /* ---------- reveal on scroll + counters + active nav ---------- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("visible");
+      en.target.querySelectorAll("[data-count]").forEach((el) => {
+        const target = +el.dataset.count; let n = 0;
+        const step = () => { n++; el.textContent = n; if (n < target) setTimeout(step, 120); };
+        step();
+      });
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 0.08}s`; io.observe(el); });
+
+  const sections = [...document.querySelectorAll("main section[id]")];
+  const navIo = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) document.querySelectorAll(".nav-links a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  sections.forEach((s) => navIo.observe(s));
+})();
