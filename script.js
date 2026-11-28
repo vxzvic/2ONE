@@ -73,6 +73,37 @@
       <span class="role">${esc(o.role)}</span>
     </article>`).join("");
 
+  /* mobile carousel: swipe right-to-left, auto-advances when left alone */
+  (() => {
+    const track = $("#officersGrid"), dotsEl = $("#officerDots");
+    const cards = [...track.children];
+    const mq = matchMedia("(max-width: 760px)");
+    dotsEl.innerHTML = cards.map(() => "<span></span>").join("");
+    const dots = [...dotsEl.children];
+    const current = () => {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, bestD = Infinity;
+      cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
+      return best;
+    };
+    const goTo = (i) => {
+      const c = cards[i];
+      track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: "smooth" });
+    };
+    const updateDots = () => { const i = current(); dots.forEach((d, j) => d.classList.toggle("active", j === i)); };
+    track.addEventListener("scroll", () => requestAnimationFrame(updateDots), { passive: true });
+    updateDots();
+
+    let pausedUntil = 0, visible = false;
+    const pause = () => { pausedUntil = Date.now() + 6000; };
+    ["touchstart", "pointerdown", "wheel"].forEach((ev) => track.addEventListener(ev, pause, { passive: true }));
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.4 }).observe(track);
+    setInterval(() => {
+      if (!mq.matches || !visible || reduceMotion || document.hidden || Date.now() < pausedUntil) return;
+      goTo((current() + 1) % cards.length);
+    }, 3000);
+  })();
+
   /* ---------- memories ---------- */
   const tags = ["All", ...new Set(MEMORIES.map((m) => m.tag))];
   $("#memoryFilters").innerHTML = tags.map((t, i) => `<button class="chip${i ? "" : " active"}" data-tag="${esc(t)}">${esc(t)}</button>`).join("");
