@@ -25,6 +25,15 @@ const OFFICERS = [
            the card opens all of them in a swipeable gallery
    tag:    used for the filter buttons                                     */
 const MEMORIES = [
+  { title: "Clearance Season · 1st Sem 2026", date: "1st Sem 2026", tag: "Classroom",
+    caption: "Brooms up! Leaving the lab spotless before signing off the semester.",
+    images: [
+      "assets/memories/clearance-1st-sem-2026/cl-1.jpg",
+      "assets/memories/clearance-1st-sem-2026/cl-2.jpg",
+      "assets/memories/clearance-1st-sem-2026/cl-3.jpg",
+      "assets/memories/clearance-1st-sem-2026/cl-4.jpg",
+      "assets/memories/clearance-1st-sem-2026/cl-5.jpg",
+    ] },
   { title: "Year End Party 2026", date: "2026", tag: "Bonding",
     caption: "Good vibes under the sun to close out the year.",
     images: [
