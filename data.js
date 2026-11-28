@@ -25,6 +25,11 @@ const OFFICERS = [
            the card opens all of them in a swipeable gallery
    tag:    used for the filter buttons                                     */
 const MEMORIES = [
+  { title: "Sem 1 Final Exam Season", date: "1st Sem 2026", tag: "Academics",
+    caption: "We survived finals, together. One last class photo before the break.",
+    images: [
+      "assets/memories/sem1-final-exams/fe-1.jpg",
+    ] },
   { title: "Clearance Season · 1st Sem 2026", date: "1st Sem 2026", tag: "Classroom",
     caption: "Brooms up! Leaving the lab spotless before signing off the semester.",
     images: [
