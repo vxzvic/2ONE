@@ -22,9 +22,20 @@ const OFFICERS = [
 /* ---------- MEMORIES ----------
    image:  path to a photo in assets/memories/ (leave "" for a placeholder)
    images: OR a list of photos — the first is the card cover, and clicking
-           the card opens all of them in a swipeable gallery
+           the card opens all of them in a swipeable gallery.
+           Videos (.mp4) can go in the list too; add a poster image for them
+           with  { src: "video.mp4", poster: "frame.jpg" }
    tag:    used for the filter buttons                                     */
 const MEMORIES = [
+  { title: "CCS Days 2026", date: "2026", tag: "Events",
+    caption: "CCS-POPversary! 2ONE took the stage and danced our hearts out.",
+    images: [
+      "assets/memories/ccs-days-2026/ccs26-1.jpg",
+      "assets/memories/ccs-days-2026/ccs26-2.jpg",
+      "assets/memories/ccs-days-2026/ccs26-3.jpg",
+      "assets/memories/ccs-days-2026/ccs26-4.jpg",
+      { src: "assets/memories/ccs-days-2026/ccs-days-2026.mp4", poster: "assets/memories/ccs-days-2026/ccs-days-2026-poster.jpg" },
+    ] },
   { title: "Sem 1 Final Exam Season", date: "1st Sem 2026", tag: "Academics",
     caption: "We survived finals, together. One last class photo before the break.",
     images: [

@@ -107,15 +107,26 @@
   /* ---------- memories ---------- */
   const tags = ["All", ...new Set(MEMORIES.map((m) => m.tag))];
   $("#memoryFilters").innerHTML = tags.map((t, i) => `<button class="chip${i ? "" : " active"}" data-tag="${esc(t)}">${esc(t)}</button>`).join("");
-  const photosOf = (m) => (m.images && m.images.length ? m.images : m.image ? [m.image] : []);
+  // each item is a path string or { src, poster }; .mp4/.webm/.mov files are videos
+  const photosOf = (m) => (m.images && m.images.length ? m.images : m.image ? [m.image] : [])
+    .map((it) => (typeof it === "string" ? { src: it } : it));
+  const isVideo = (it) => /\.(mp4|webm|mov)$/i.test(it.src);
+  const thumbOf = (it) => (isVideo(it) ? it.poster || "" : it.src);
+  const countLabel = (items) => {
+    const v = items.filter(isVideo).length, p = items.length - v, parts = [];
+    if (p) parts.push(`▣ ${p} photo${p > 1 ? "s" : ""}`);
+    if (v) parts.push(`▶ ${v} video${v > 1 ? "s" : ""}`);
+    return parts.join(" · ");
+  };
   const placeholder = `<div class="placeholder"><div><span>✦</span>Add a photo</div></div>`;
   $("#memoriesGrid").innerHTML = MEMORIES.map((m, i) => {
     const photos = photosOf(m);
     return `
     <article class="memory glass reveal" data-tag="${esc(m.tag)}" data-i="${i}" tabindex="0" role="button" aria-label="Open ${esc(m.title)}">
       <div class="memory-media">
-        ${photos.length ? `<img src="${esc(photos[0])}" alt="${esc(m.title)}" loading="lazy" />` : placeholder}
-        ${photos.length > 1 ? `<span class="photo-count">▣ ${photos.length} photos</span>` : ""}
+        ${photos.length && thumbOf(photos[0]) ? `<img src="${esc(thumbOf(photos[0]))}" alt="${esc(m.title)}" loading="lazy" />` : placeholder}
+        ${photos.length && isVideo(photos[0]) ? `<span class="play-badge">▶</span>` : ""}
+        ${photos.length > 1 || (photos.length && isVideo(photos[0])) ? `<span class="photo-count">${countLabel(photos)}</span>` : ""}
       </div>
       <div class="memory-body">
         <div class="meta"><span>${esc(m.tag)}</span><span>${esc(m.date)}</span></div>
@@ -135,19 +146,22 @@
   let gallery = [], gi = 0, gm = null;
   const showSlide = () => {
     const multi = gallery.length > 1;
-    $("#lightboxMedia").innerHTML = gallery.length ? `<img src="${esc(gallery[gi])}" alt="${esc(gm.title)} photo ${gi + 1}" />` : placeholder;
+    const it = gallery[gi];
+    $("#lightboxMedia").innerHTML = !it ? placeholder : isVideo(it)
+      ? `<video src="${esc(it.src)}" ${it.poster ? `poster="${esc(it.poster)}"` : ""} controls playsinline preload="metadata"></video>`
+      : `<img src="${esc(it.src)}" alt="${esc(gm.title)} photo ${gi + 1}" />`;
     $("#lightboxCaption").textContent = `${gm.title} — ${gm.caption}`;
     $("#lightboxCounter").textContent = multi ? `${gi + 1} / ${gallery.length}` : "";
     $("#lightboxDots").innerHTML = multi ? gallery.map((_, j) => `<span class="${j === gi ? "active" : ""}"></span>`).join("") : "";
     lb.classList.toggle("multi", multi);
-    if (multi) [gi + 1, gi - 1].forEach((j) => { new Image().src = gallery[(j + gallery.length) % gallery.length]; });
+    if (multi) [gi + 1, gi - 1].forEach((j) => { const n = gallery[(j + gallery.length) % gallery.length]; if (!isVideo(n)) new Image().src = n.src; });
   };
   const step = (d) => { if (gallery.length < 2) return; gi = (gi + d + gallery.length) % gallery.length; showSlide(); };
   const openLb = (i) => {
     gm = MEMORIES[i]; gallery = photosOf(gm); gi = 0; showSlide();
     lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden";
   };
-  const closeLb = () => { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; };
+  const closeLb = () => { $("#lightboxMedia").innerHTML = ""; lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; };
   $("#memoriesGrid").addEventListener("click", (e) => { const c = e.target.closest(".memory"); if (c) openLb(c.dataset.i); });
   $("#memoriesGrid").addEventListener("keydown", (e) => {
     const c = e.target.closest(".memory"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openLb(c.dataset.i); }
@@ -163,7 +177,8 @@
     if (e.key === "ArrowLeft") step(-1);
   });
   let tx = null;
-  $("#lightboxMedia").addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  // swipes on a video are left to its own controls (e.g. dragging the progress bar)
+  $("#lightboxMedia").addEventListener("touchstart", (e) => { tx = e.target.closest("video") ? null : e.touches[0].clientX; }, { passive: true });
   $("#lightboxMedia").addEventListener("touchend", (e) => {
     if (tx === null) return;
     const dx = e.changedTouches[0].clientX - tx; tx = null;
