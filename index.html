@@ -157,7 +157,13 @@
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
     <figure>
-      <div class="lightbox-media" id="lightboxMedia"></div>
+      <div class="lightbox-stage">
+        <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+        <div class="lightbox-media" id="lightboxMedia"></div>
+        <button class="lightbox-nav next" id="lightboxNext" aria-label="Next photo">›</button>
+        <span class="lightbox-counter" id="lightboxCounter"></span>
+      </div>
+      <div class="lightbox-dots" id="lightboxDots"></div>
       <figcaption id="lightboxCaption"></figcaption>
     </figure>
   </div>

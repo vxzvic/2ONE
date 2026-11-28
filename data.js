@@ -20,9 +20,19 @@ const OFFICERS = [
 ];
 
 /* ---------- MEMORIES ----------
-   image: path to a photo in assets/memories/ (leave "" for a placeholder)
-   tag:   used for the filter buttons                                      */
+   image:  path to a photo in assets/memories/ (leave "" for a placeholder)
+   images: OR a list of photos — the first is the card cover, and clicking
+           the card opens all of them in a swipeable gallery
+   tag:    used for the filter buttons                                     */
 const MEMORIES = [
+  { title: "Finals Arnis Performance", date: "December 2025", tag: "PATHFIT",
+    caption: "Sticks up, 2ONE! Our PATHFIT finals Arnis performance.",
+    images: [
+      "assets/memories/arnis/arnis-1.jpg",
+      "assets/memories/arnis/arnis-2.jpg",
+      "assets/memories/arnis/arnis-3.jpg",
+      "assets/memories/arnis/arnis-4.jpg",
+    ] },
   { title: "First Day of 2nd Year",  date: "August 2025",   tag: "Classroom", image: "", caption: "New semester, same orbit." },
   { title: "Officers Election",      date: "2025",          tag: "Classroom", image: "", caption: "The night the guiding stars were chosen." },
   { title: "Group Project Grind",    date: "2025",          tag: "Academics", image: "", caption: "Late nights, many commits, zero regrets." },

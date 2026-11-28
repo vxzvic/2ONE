@@ -107,37 +107,68 @@
   /* ---------- memories ---------- */
   const tags = ["All", ...new Set(MEMORIES.map((m) => m.tag))];
   $("#memoryFilters").innerHTML = tags.map((t, i) => `<button class="chip${i ? "" : " active"}" data-tag="${esc(t)}">${esc(t)}</button>`).join("");
-  const media = (m) => m.image
-    ? `<img src="${esc(m.image)}" alt="${esc(m.title)}" loading="lazy" />`
-    : `<div class="placeholder"><div><span>✦</span>Add a photo</div></div>`;
-  $("#memoriesGrid").innerHTML = MEMORIES.map((m, i) => `
-    <article class="memory glass reveal" data-tag="${esc(m.tag)}" data-i="${i}">
-      <div class="memory-media">${media(m)}</div>
+  const photosOf = (m) => (m.images && m.images.length ? m.images : m.image ? [m.image] : []);
+  const placeholder = `<div class="placeholder"><div><span>✦</span>Add a photo</div></div>`;
+  $("#memoriesGrid").innerHTML = MEMORIES.map((m, i) => {
+    const photos = photosOf(m);
+    return `
+    <article class="memory glass reveal" data-tag="${esc(m.tag)}" data-i="${i}" tabindex="0" role="button" aria-label="Open ${esc(m.title)}">
+      <div class="memory-media">
+        ${photos.length ? `<img src="${esc(photos[0])}" alt="${esc(m.title)}" loading="lazy" />` : placeholder}
+        ${photos.length > 1 ? `<span class="photo-count">▣ ${photos.length} photos</span>` : ""}
+      </div>
       <div class="memory-body">
         <div class="meta"><span>${esc(m.tag)}</span><span>${esc(m.date)}</span></div>
         <h3>${esc(m.title)}</h3>
         <p>${esc(m.caption)}</p>
       </div>
-    </article>`).join("");
+    </article>`;
+  }).join("");
   $("#memoryFilters").addEventListener("click", (e) => {
     const btn = e.target.closest(".chip"); if (!btn) return;
     document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === btn));
     document.querySelectorAll(".memory").forEach((m) => m.classList.toggle("hidden", btn.dataset.tag !== "All" && m.dataset.tag !== btn.dataset.tag));
   });
 
-  /* lightbox */
+  /* lightbox gallery */
   const lb = $("#lightbox");
-  $("#memoriesGrid").addEventListener("click", (e) => {
-    const card = e.target.closest(".memory"); if (!card) return;
-    const m = MEMORIES[card.dataset.i];
-    $("#lightboxMedia").innerHTML = media(m);
-    $("#lightboxCaption").textContent = `${m.title} — ${m.caption}`;
-    lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
+  let gallery = [], gi = 0, gm = null;
+  const showSlide = () => {
+    const multi = gallery.length > 1;
+    $("#lightboxMedia").innerHTML = gallery.length ? `<img src="${esc(gallery[gi])}" alt="${esc(gm.title)} photo ${gi + 1}" />` : placeholder;
+    $("#lightboxCaption").textContent = `${gm.title} — ${gm.caption}`;
+    $("#lightboxCounter").textContent = multi ? `${gi + 1} / ${gallery.length}` : "";
+    $("#lightboxDots").innerHTML = multi ? gallery.map((_, j) => `<span class="${j === gi ? "active" : ""}"></span>`).join("") : "";
+    lb.classList.toggle("multi", multi);
+    if (multi) [gi + 1, gi - 1].forEach((j) => { new Image().src = gallery[(j + gallery.length) % gallery.length]; });
+  };
+  const step = (d) => { if (gallery.length < 2) return; gi = (gi + d + gallery.length) % gallery.length; showSlide(); };
+  const openLb = (i) => {
+    gm = MEMORIES[i]; gallery = photosOf(gm); gi = 0; showSlide();
+    lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden";
+  };
+  const closeLb = () => { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; };
+  $("#memoriesGrid").addEventListener("click", (e) => { const c = e.target.closest(".memory"); if (c) openLb(c.dataset.i); });
+  $("#memoriesGrid").addEventListener("keydown", (e) => {
+    const c = e.target.closest(".memory"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openLb(c.dataset.i); }
   });
-  const closeLb = () => { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); };
   $("#lightboxClose").addEventListener("click", closeLb);
+  $("#lightboxPrev").addEventListener("click", () => step(-1));
+  $("#lightboxNext").addEventListener("click", () => step(1));
   lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
-  addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
+  addEventListener("keydown", (e) => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowRight") step(1);
+    if (e.key === "ArrowLeft") step(-1);
+  });
+  let tx = null;
+  $("#lightboxMedia").addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  $("#lightboxMedia").addEventListener("touchend", (e) => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+  });
 
   /* ---------- accomplishments ---------- */
   $("#timeline").innerHTML = ACCOMPLISHMENTS.map((a) => `
