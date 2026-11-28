@@ -52,6 +52,11 @@ const MEMORIES = [
       "assets/memories/foundation-day-2026/fd-3.jpg",
       "assets/memories/foundation-day-2026/fd-4.jpg",
     ] },
+  { title: "CCS Days Awarding 2025", date: "2025", tag: "Awards",
+    caption: "Medals, certificates, and big smiles. 2ONE brought home recognition at CCS Days.",
+    images: [
+      "assets/memories/ccs-days-awarding-2025/ccs-1.jpg",
+    ] },
   { title: "Finals Arnis Performance", date: "December 2025", tag: "PATHFIT",
     caption: "Sticks up, 2ONE! Our PATHFIT finals Arnis performance.",
     images: [
