@@ -152,7 +152,8 @@ a { color: inherit; text-decoration: none; }
 .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
 .value { padding: 1.8rem; text-align: center; transition: transform 0.3s; }
 .value:hover { transform: translateY(-6px); }
-.value-icon { font-size: 2rem; color: var(--lilac); text-shadow: 0 0 20px var(--violet); }
+.value-icon { font-size: 2rem; color: var(--lilac); text-shadow: 0 0 20px var(--violet); line-height: 1.5; }
+.star-svg { width: 0.9em; height: 0.9em; vertical-align: -0.08em; filter: drop-shadow(0 0 8px var(--violet)); }
 .value h3 { font-family: var(--font-display); letter-spacing: 0.08em; margin: 0.5rem 0; }
 .value p { color: var(--muted); font-size: 0.92rem; }
 
@@ -318,8 +319,11 @@ a { color: inherit; text-decoration: none; }
 .lightbox-media video { width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
 .play-badge {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; border-radius: 50%;
-  display: grid; place-items: center; font-size: 1.3rem; color: #fff; padding-left: 4px;
+  display: grid; place-items: center;
   background: rgba(139, 69, 255, 0.75); box-shadow: 0 0 24px rgba(164, 107, 255, 0.9); pointer-events: none;
+}
+.play-badge::after { /* CSS triangle so phones never swap in an emoji */
+  content: ""; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent #fff; margin-left: 2px;
 }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 .lightbox-nav {

@@ -115,7 +115,7 @@
   const countLabel = (items) => {
     const v = items.filter(isVideo).length, p = items.length - v, parts = [];
     if (p) parts.push(`▣ ${p} photo${p > 1 ? "s" : ""}`);
-    if (v) parts.push(`▶ ${v} video${v > 1 ? "s" : ""}`);
+    if (v) parts.push(`► ${v} video${v > 1 ? "s" : ""}`);
     return parts.join(" · ");
   };
   const placeholder = `<div class="placeholder"><div><span>✦</span>Add a photo</div></div>`;
@@ -125,7 +125,7 @@
     <article class="memory glass reveal" data-tag="${esc(m.tag)}" data-i="${i}" tabindex="0" role="button" aria-label="Open ${esc(m.title)}">
       <div class="memory-media">
         ${photos.length && thumbOf(photos[0]) ? `<img src="${esc(thumbOf(photos[0]))}" alt="${esc(m.title)}" loading="lazy" />` : placeholder}
-        ${photos.length && isVideo(photos[0]) ? `<span class="play-badge">▶</span>` : ""}
+        ${photos.length && isVideo(photos[0]) ? `<span class="play-badge"></span>` : ""}
         ${photos.length > 1 || (photos.length && isVideo(photos[0])) ? `<span class="photo-count">${countLabel(photos)}</span>` : ""}
       </div>
       <div class="memory-body">
