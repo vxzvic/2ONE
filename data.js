@@ -15,7 +15,7 @@ const OFFICERS = [
   { name: "Ceriana Mae Chua",        role: "Auditor",          photo: "" },
   { name: "Marjorie Del Valle",      role: "Peace Officer",    photo: "" },
   { name: "Micah Kristoffer Bajuyo", role: "PIO",              photo: "" },
-  { name: "Victor Joseph Lacanienta",role: "Project Manager",  photo: "" },
+  { name: "Victor Joseph Lacanienta",role: "Project Manager",  photo: "assets/officers/lacanienta.jpg" },
   { name: "Jamilla Kassandra Cruz",  role: "Support Officer",  photo: "" },
 ];
 
