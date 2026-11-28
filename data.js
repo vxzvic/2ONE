@@ -35,6 +35,7 @@ const MEMORIES = [
       "assets/memories/ccs-days-2026/ccs26-3.jpg",
       "assets/memories/ccs-days-2026/ccs26-4.jpg",
       { src: "assets/memories/ccs-days-2026/ccs-days-2026.mp4", poster: "assets/memories/ccs-days-2026/ccs-days-2026-poster.jpg" },
+      { src: "assets/memories/ccs-days-2026/ccs-days-2026-2.mp4", poster: "assets/memories/ccs-days-2026/ccs-days-2026-2-poster.jpg" },
     ] },
   { title: "Sem 1 Final Exam Season", date: "1st Sem 2026", tag: "Academics",
     caption: "We survived finals, together. One last class photo before the break.",
@@ -76,12 +77,6 @@ const MEMORIES = [
       "assets/memories/arnis/arnis-3.jpg",
       "assets/memories/arnis/arnis-4.jpg",
     ] },
-  { title: "First Day of 2nd Year",  date: "August 2025",   tag: "Classroom", image: "", caption: "New semester, same orbit." },
-  { title: "Officers Election",      date: "2025",          tag: "Classroom", image: "", caption: "The night the guiding stars were chosen." },
-  { title: "Group Project Grind",    date: "2025",          tag: "Academics", image: "", caption: "Late nights, many commits, zero regrets." },
-  { title: "Section Bonding",        date: "2025",          tag: "Bonding",   image: "", caption: "Laughs that echoed across the galaxy." },
-  { title: "Intramurals",            date: "2025",          tag: "Events",    image: "", caption: "One section, one cheer." },
-  { title: "Christmas Party",        date: "December 2025", tag: "Events",    image: "", caption: "Exchanging gifts under the stars." },
 ];
 
 /* ---------- ACCOMPLISHMENTS ----------
