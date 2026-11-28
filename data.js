@@ -14,7 +14,7 @@ const OFFICERS = [
   { name: "Roje Stephen Mordeno",    role: "Treasurer",        photo: "" },
   { name: "Ceriana Mae Chua",        role: "Auditor",          photo: "" },
   { name: "Marjorie Del Valle",      role: "Peace Officer",    photo: "" },
-  { name: "Micah Bajuyo",            role: "PIO",              photo: "" },
+  { name: "Micah Kristoffer Bajuyo", role: "PIO",              photo: "" },
   { name: "Victor Joseph Lacanienta",role: "Project Manager",  photo: "" },
   { name: "Jamilla Kassandra Cruz",  role: "Support Officer",  photo: "" },
 ];
@@ -82,10 +82,14 @@ const MEMORIES = [
 /* ---------- ACCOMPLISHMENTS ----------
    icon: any emoji or symbol                                         */
 const ACCOMPLISHMENTS = [
-  { date: "2026", icon: "⭐", title: "Class Officers Elected",
+  { date: "2026", icon: "🪐", title: "2ONE Is Born",
+    desc: "BSIS 2-1 officially became 2ONE, with a brand-new cosmic identity." },
+  { date: "2026", icon: "⭐", title: "New Set of Class Officers Elected",
     desc: "Nine officers were elected to lead BSIS 2-1 for A.Y. 2026–2027." },
   { date: "CCS Days 2026", icon: "🏆", title: "1st Place · Attire and Lightstick Competition",
     desc: "Arabella Greyzs Tucay brought home 1st place in the Attire and Lightstick Competition at CCS Days 2026." },
+  { date: "2026", icon: "🎓", title: "All SAD Groups Defended",
+    desc: "Every Systems Analysis and Design (SAD) group in the section successfully defended their project." },
 ];
 
 /* ---------- EVENTS ----------
