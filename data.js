@@ -82,10 +82,10 @@ const MEMORIES = [
 /* ---------- ACCOMPLISHMENTS ----------
    icon: any emoji or symbol                                         */
 const ACCOMPLISHMENTS = [
-  { date: "2026", icon: "🪐", title: "2ONE Is Born",               desc: "BSIS 2-1 officially formed its identity as 2ONE with a brand-new cosmic look." },
-  { date: "2026", icon: "⭐", title: "Class Officers Elected",     desc: "Nine officers were elected to lead the section for A.Y. 2026–2027." },
-  { date: "TBA",  icon: "🏆", title: "Your Next Achievement",      desc: "Add competition wins, awards, dean's listers, and project milestones here." },
-  { date: "TBA",  icon: "💡", title: "Capstone-Ready Systems",     desc: "Showcase the systems and projects the section builds this year." },
+  { date: "2026", icon: "⭐", title: "Class Officers Elected",
+    desc: "Nine officers were elected to lead BSIS 2-1 for A.Y. 2026–2027." },
+  { date: "CCS Days 2026", icon: "🏆", title: "1st Place · Attire and Lightstick Competition",
+    desc: "Arabella Greyzs Tucay brought home 1st place in the Attire and Lightstick Competition at CCS Days 2026." },
 ];
 
 /* ---------- EVENTS ----------
