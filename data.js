@@ -27,6 +27,15 @@ const OFFICERS = [
            with  { src: "video.mp4", poster: "frame.jpg" }
    tag:    used for the filter buttons                                     */
 const MEMORIES = [
+  { title: "SAD Final Defense 2026", date: "2026", tag: "Academics",
+    caption: "Systems Analysis and Design final defense. Every 2ONE group presented, and every group defended.",
+    images: [
+      "assets/memories/sad-final-defense-2026/sad-1.jpg",
+      "assets/memories/sad-final-defense-2026/sad-2.jpg",
+      "assets/memories/sad-final-defense-2026/sad-3.jpg",
+      "assets/memories/sad-final-defense-2026/sad-4.jpg",
+      "assets/memories/sad-final-defense-2026/sad-5.jpg",
+    ] },
   { title: "CCS Days 2026", date: "2026", tag: "Events",
     caption: "CCS-POPversary! 2ONE took the stage and danced our hearts out.",
     images: [
