@@ -12,7 +12,7 @@ const OFFICERS = [
   { name: "Arabella Greyzs Tucay",   role: "Vice President",   photo: "assets/officers/tucay.jpg" },
   { name: "Neariah Santos",          role: "Secretary",        photo: "assets/officers/santos.jpg" },
   { name: "Roje Stephen Mordeno",    role: "Treasurer",        photo: "" },
-  { name: "Ceriana Mae Chua",        role: "Auditor",          photo: "" },
+  { name: "Ceriana Mae Chua",        role: "Auditor",          photo: "assets/officers/chua.jpg" },
   { name: "Marjorie Del Valle",      role: "Peace Officer",    photo: "assets/officers/delvalle.jpg" },
   { name: "Micah Kristoffer Bajuyo", role: "PIO",              photo: "" },
   { name: "Victor Joseph Lacanienta",role: "Project Manager",  photo: "assets/officers/lacanienta.jpg" },
