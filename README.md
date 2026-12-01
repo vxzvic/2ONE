@@ -46,7 +46,7 @@
 | | Section | What's inside |
 |:-:|---|---|
 | 🌌 | **Home** | Animated starfield with shooting stars and the 2ONE logo inside a glowing orbit |
-| 👩‍🚀 | **Class Officers** | Officer cards with orbit-ringed portraits. On phones they become a swipeable carousel that advances on its own |
+| 👩‍🚀 | **Class Officers** | Officer cards with orbit-ringed portraits. Click one to see the officer's poster and responsibilities. On phones they become a swipeable carousel that advances on its own |
 | 📷 | **Memories** | Filterable photo and video gallery. Each card opens a lightbox you can swipe through |
 | 🏆 | **Accomplishments** | A glowing timeline of the section's milestones |
 | 🎓 | **Graduation Countdown** | Live countdown to our 2029 graduation, down to the second |
@@ -101,10 +101,13 @@ You never need to touch the HTML. Everything on the page comes from **`data.js`*
 2. Set the officer's `photo` in `OFFICERS`:
 
 ```js
-{ name: "Neariah Santos", role: "Secretary", photo: "assets/officers/santos.jpg" },
+{ name: "Neariah Santos", role: "Secretary",
+  photo: "assets/officers/santos.jpg",                // round portrait on the card
+  poster: "assets/officers/posters/santos.jpg",       // shown when the card is clicked
+  duties: ["Records the minutes of every class meeting", "..."] },
 ```
 
-If `photo` is left as `""`, the card shows the officer's initials instead.
+If `photo` is left as `""`, the card shows the officer's initials instead. If `poster` is `""`, the pop-up uses the photo.
 </details>
 
 <details>

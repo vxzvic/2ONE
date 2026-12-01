@@ -64,14 +64,48 @@
   });
 
   /* ---------- officers ---------- */
-  $("#officersGrid").innerHTML = OFFICERS.map((o) => `
-    <article class="officer glass reveal">
+  $("#officersGrid").innerHTML = OFFICERS.map((o, i) => `
+    <article class="officer glass reveal" data-i="${i}" tabindex="0" role="button" aria-label="View ${esc(o.name)}, ${esc(o.role)}">
       <div class="officer-photo">
         ${o.photo ? `<img src="${esc(o.photo)}" alt="${esc(o.name)}" loading="lazy" />` : `<div class="initials">${esc(initials(o.name))}</div>`}
       </div>
       <h3>${esc(o.name)}</h3>
       <span class="role">${esc(o.role)}</span>
+      <span class="officer-more">View profile ›</span>
     </article>`).join("");
+
+  /* officer profile pop-up */
+  const prof = $("#profile");
+  let pi = 0;
+  const showProfile = (i) => {
+    pi = (i + OFFICERS.length) % OFFICERS.length;
+    const o = OFFICERS[pi], img = o.poster || o.photo;
+    $("#profilePoster").innerHTML = img
+      ? `<img src="${esc(img)}" alt="${esc(o.name)}, ${esc(o.role)}" />`
+      : `<div class="initials big">${esc(initials(o.name))}</div>`;
+    $("#profileName").textContent = o.name;
+    $("#profileRole").textContent = o.roleFull || o.role;
+    $("#profileDuties").innerHTML = (o.duties || []).map((d) => `<li>${esc(d)}</li>`).join("");
+  };
+  const openProfile = (i) => {
+    showProfile(i); prof.classList.add("open"); prof.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden"; $("#profileClose").focus();
+  };
+  const closeProfile = () => { prof.classList.remove("open"); prof.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; };
+  $("#officersGrid").addEventListener("click", (e) => { const c = e.target.closest(".officer"); if (c) openProfile(+c.dataset.i); });
+  $("#officersGrid").addEventListener("keydown", (e) => {
+    const c = e.target.closest(".officer"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProfile(+c.dataset.i); }
+  });
+  $("#profileClose").addEventListener("click", closeProfile);
+  $("#profilePrev").addEventListener("click", () => showProfile(pi - 1));
+  $("#profileNext").addEventListener("click", () => showProfile(pi + 1));
+  prof.addEventListener("click", (e) => { if (e.target === prof) closeProfile(); });
+  addEventListener("keydown", (e) => {
+    if (!prof.classList.contains("open")) return;
+    if (e.key === "Escape") closeProfile();
+    if (e.key === "ArrowRight") showProfile(pi + 1);
+    if (e.key === "ArrowLeft") showProfile(pi - 1);
+  });
 
   /* mobile carousel: swipe right-to-left, auto-advances when left alone */
   (() => {
@@ -99,7 +133,7 @@
     ["touchstart", "pointerdown", "wheel"].forEach((ev) => track.addEventListener(ev, pause, { passive: true }));
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.4 }).observe(track);
     setInterval(() => {
-      if (!mq.matches || !visible || reduceMotion || document.hidden || Date.now() < pausedUntil) return;
+      if (!mq.matches || !visible || reduceMotion || document.hidden || Date.now() < pausedUntil || $("#profile").classList.contains("open")) return;
       goTo((current() + 1) % cards.length);
     }, 3000);
   })();

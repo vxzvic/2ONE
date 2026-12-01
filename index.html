@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=202612011822" />
+  <link rel="stylesheet" href="styles.css?v=202612011828" />
 </head>
 <body>
   <canvas id="starfield" aria-hidden="true"></canvas>
@@ -153,6 +153,25 @@
     <a href="#home" class="back-top">Back to top ↑</a>
   </footer>
 
+  <!-- Officer profile -->
+  <div class="profile" id="profile" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="profileName">
+    <div class="profile-card glass">
+      <button class="profile-close" id="profileClose" aria-label="Close">×</button>
+      <div class="profile-poster" id="profilePoster"></div>
+      <div class="profile-info">
+        <p class="eyebrow">BSIS 2-1 · A.Y. 2026–2027</p>
+        <h3 id="profileName"></h3>
+        <span class="role" id="profileRole"></span>
+        <h4>Responsibilities</h4>
+        <ul class="duties" id="profileDuties"></ul>
+        <div class="profile-nav">
+          <button class="chip" id="profilePrev">‹ Previous</button>
+          <button class="chip" id="profileNext">Next ›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
@@ -168,7 +187,7 @@
     </figure>
   </div>
 
-  <script src="data.js?v=202612011822"></script>
-  <script src="script.js?v=202612011822"></script>
+  <script src="data.js?v=202612011828"></script>
+  <script src="script.js?v=202612011828"></script>
 </body>
 </html>

@@ -5,18 +5,83 @@
    ========================================================= */
 
 /* ---------- CLASS OFFICERS ----------
-   photo: path to a portrait image (e.g. "assets/officers/santos-cosmic.jpg").
-          Leave it as "" to show an initials avatar instead.         */
+   photo:  the round portrait on the card ("" shows initials instead)
+   poster: the official poster shown when the card is clicked ("" uses the photo)
+   duties: the responsibilities listed in the pop-up                      */
 const OFFICERS = [
-  { name: "Ellysa Joseine Satira",   role: "President",        photo: "assets/officers/satira-2026.jpg" },
-  { name: "Arabella Greyzs Tucay",   role: "Vice President",   photo: "assets/officers/tucay.jpg" },
-  { name: "Neariah Santos",          role: "Secretary",        photo: "assets/officers/santos-cosmic.jpg" },
-  { name: "Roje Stephen Mordeno",    role: "Treasurer",        photo: "" },
-  { name: "Ceriana Mae Chua",        role: "Auditor",          photo: "assets/officers/chua-cosmic.jpg" },
-  { name: "Marjorie Del Valle",      role: "Peace Officer",    photo: "assets/officers/delvalle-2026.jpg" },
-  { name: "Micah Kristoffer Bajuyo", role: "PIO",              photo: "" },
-  { name: "Victor Joseph Lacanienta",role: "Project Manager",  photo: "assets/officers/lacanienta.jpg" },
-  { name: "Jamilla Kassandra Cruz",  role: "Support Officer",  photo: "" },
+  { name: "Ellysa Joseine Satira", role: "President",
+    photo: "assets/officers/satira-2026.jpg", poster: "assets/officers/posters/satira.jpg",
+    duties: [
+      "Leads the section and presides over all class meetings",
+      "Represents BSIS 2-1 to the faculty, the department and student organizations",
+      "Oversees the work of all class officers and keeps everyone on track",
+      "Approves section plans, activities and use of class funds",
+      "Makes final decisions on section matters, together with the officers",
+    ] },
+  { name: "Arabella Greyzs Tucay", role: "Vice President",
+    photo: "assets/officers/tucay.jpg", poster: "assets/officers/posters/tucay.jpg",
+    duties: [
+      "Assists the President in leading the section",
+      "Takes over the President's duties when the President is absent",
+      "Coordinates the officers and follows up on assigned tasks",
+      "Helps plan and run section activities and events",
+    ] },
+  { name: "Neariah Santos", role: "Secretary",
+    photo: "assets/officers/santos-cosmic.jpg", poster: "assets/officers/posters/santos.jpg",
+    duties: [
+      "Records the minutes of every class meeting",
+      "Keeps the attendance and the official class list",
+      "Prepares letters, announcements and other section documents",
+      "Keeps the section's records organized and up to date",
+    ] },
+  { name: "Roje Stephen Mordeno", role: "Treasurer",
+    photo: "", poster: "assets/officers/posters/mordeno.jpg",
+    duties: [
+      "Collects and safekeeps the section's funds",
+      "Records every payment and expense",
+      "Releases funds for approved section activities",
+      "Prepares financial reports for the section",
+    ] },
+  { name: "Ceriana Mae Chua", role: "Auditor",
+    photo: "assets/officers/chua-cosmic.jpg", poster: "assets/officers/posters/chua.jpg",
+    duties: [
+      "Checks and verifies the Treasurer's records and receipts",
+      "Audits section funds after each collection and activity",
+      "Makes sure money is handled transparently and correctly",
+      "Presents audit reports to the section",
+    ] },
+  { name: "Marjorie Del Valle", role: "Peace Officer",
+    photo: "assets/officers/delvalle-2026.jpg", poster: "",
+    duties: [
+      "Keeps order and discipline during classes and section activities",
+      "Helps settle misunderstandings between classmates",
+      "Reminds the section of rules and proper conduct",
+      "Helps keep the classroom safe and peaceful",
+    ] },
+  { name: "Micah Kristoffer Bajuyo", role: "PIO", roleFull: "Public Information Officer",
+    photo: "", poster: "assets/officers/posters/bajuyo.jpg",
+    duties: [
+      "Shares announcements and updates with the section",
+      "Manages the section's page and group chats",
+      "Creates and posts publication materials (pubmats)",
+      "Documents and promotes section events and achievements",
+    ] },
+  { name: "Victor Joseph Lacanienta", role: "Project Manager",
+    photo: "assets/officers/lacanienta.jpg", poster: "assets/officers/posters/lacanienta.jpg",
+    duties: [
+      "Plans and manages the section's projects and activities",
+      "Sets timelines, assigns tasks and tracks progress",
+      "Coordinates with officers and classmates to meet deadlines",
+      "Built and maintains the 2ONE website",
+    ] },
+  { name: "Jamilla Kassandra Cruz", role: "Support Officer",
+    photo: "", poster: "assets/officers/posters/cruz.jpg",
+    duties: [
+      "Supports the officers in carrying out their tasks",
+      "Helps prepare materials and logistics for section activities",
+      "Steps in wherever extra hands are needed",
+      "Assists classmates who need help with section concerns",
+    ] },
 ];
 
 /* ---------- MEMORIES ----------
