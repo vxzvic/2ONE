@@ -8,7 +8,7 @@
    photo: path to a portrait image (e.g. "assets/officers/santos-cosmic.jpg").
           Leave it as "" to show an initials avatar instead.         */
 const OFFICERS = [
-  { name: "Ellysa Joseine Satira",   role: "President",        photo: "assets/officers/satira-cosmic.jpg" },
+  { name: "Ellysa Joseine Satira",   role: "President",        photo: "assets/officers/satira-2026.jpg" },
   { name: "Arabella Greyzs Tucay",   role: "Vice President",   photo: "assets/officers/tucay.jpg" },
   { name: "Neariah Santos",          role: "Secretary",        photo: "assets/officers/santos-cosmic.jpg" },
   { name: "Roje Stephen Mordeno",    role: "Treasurer",        photo: "" },
