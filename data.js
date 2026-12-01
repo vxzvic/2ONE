@@ -51,7 +51,7 @@ const OFFICERS = [
       "Presents audit reports to the section",
     ] },
   { name: "Marjorie Del Valle", role: "Peace Officer",
-    photo: "assets/officers/delvalle-2026.jpg", poster: "",
+    photo: "assets/officers/delvalle-2026.jpg", poster: "assets/officers/posters/delvalle.jpg",
     duties: [
       "Keeps order and discipline during classes and section activities",
       "Helps settle misunderstandings between classmates",
