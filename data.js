@@ -75,7 +75,7 @@ const OFFICERS = [
       "Built and maintains the 2ONE website",
     ] },
   { name: "Jamilla Kassandra Cruz", role: "Support Officer",
-    photo: "", poster: "assets/officers/posters/cruz.jpg",
+    photo: "assets/officers/cruz-cosmic.jpg", poster: "assets/officers/posters/cruz-2026.jpg",
     duties: [
       "Supports the officers in carrying out their tasks",
       "Helps prepare materials and logistics for section activities",
