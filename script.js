@@ -1,4 +1,4 @@
-/* 2ONE · BSIS 2-1 — interactions. Content lives in data.js. */
+/* 2ONE — interactions. Content lives in data.js. */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

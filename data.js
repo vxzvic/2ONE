@@ -1,5 +1,5 @@
 /* =========================================================
-   2ONE · BSIS 2-1 — SITE CONTENT
+   2ONE — SITE CONTENT
    Edit this file to update the website. No coding needed:
    just change the text between the quotes.
    ========================================================= */
@@ -10,16 +10,16 @@
    duties: the responsibilities listed in the pop-up                      */
 const OFFICERS = [
   { name: "Ellysa Joseine Satira", role: "President",
-    photo: "assets/officers/satira-cosmic-r.jpg", poster: "assets/officers/posters/satira-old.jpg",
+    photo: "assets/officers/satira-cosmic-r.jpg", poster: "assets/officers/posters/satira-old-v2.jpg",
     duties: [
       "Leads the section and presides over all class meetings",
-      "Represents BSIS 2-1 to the faculty, the department and student organizations",
+      "Represents 2ONE in meetings and to other groups",
       "Oversees the work of all class officers and keeps everyone on track",
       "Approves section plans, activities and use of class funds",
       "Makes final decisions on section matters, together with the officers",
     ] },
   { name: "Arabella Greyzs Tucay", role: "Vice President",
-    photo: "assets/officers/tucay.jpg", poster: "assets/officers/posters/tucay.jpg",
+    photo: "assets/officers/tucay.jpg", poster: "assets/officers/posters/tucay-v2.jpg",
     duties: [
       "Assists the President in leading the section",
       "Takes over the President's duties when the President is absent",
@@ -27,7 +27,7 @@ const OFFICERS = [
       "Helps plan and run section activities and events",
     ] },
   { name: "Neariah Santos", role: "Secretary",
-    photo: "assets/officers/santos-cosmic.jpg", poster: "assets/officers/posters/santos.jpg",
+    photo: "assets/officers/santos-cosmic.jpg", poster: "assets/officers/posters/santos-v2.jpg",
     duties: [
       "Records the minutes of every class meeting",
       "Keeps the attendance and the official class list",
@@ -35,7 +35,7 @@ const OFFICERS = [
       "Keeps the section's records organized and up to date",
     ] },
   { name: "Roje Stephen Mordeno", role: "Treasurer",
-    photo: "", poster: "assets/officers/posters/mordeno.jpg",
+    photo: "", poster: "assets/officers/posters/mordeno-v2.jpg",
     duties: [
       "Collects and safekeeps the section's funds",
       "Records every payment and expense",
@@ -43,7 +43,7 @@ const OFFICERS = [
       "Prepares financial reports for the section",
     ] },
   { name: "Ceriana Mae Chua", role: "Auditor",
-    photo: "assets/officers/chua-cosmic.jpg", poster: "assets/officers/posters/chua.jpg",
+    photo: "assets/officers/chua-cosmic.jpg", poster: "assets/officers/posters/chua-v2.jpg",
     duties: [
       "Checks and verifies the Treasurer's records and receipts",
       "Audits section funds after each collection and activity",
@@ -51,7 +51,7 @@ const OFFICERS = [
       "Presents audit reports to the section",
     ] },
   { name: "Marjorie Del Valle", role: "Peace Officer",
-    photo: "assets/officers/delvalle-2026.jpg", poster: "assets/officers/posters/delvalle.jpg",
+    photo: "assets/officers/delvalle-2026.jpg", poster: "assets/officers/posters/delvalle-v2.jpg",
     duties: [
       "Keeps order and discipline during classes and section activities",
       "Helps settle misunderstandings between classmates",
@@ -59,7 +59,7 @@ const OFFICERS = [
       "Helps keep the classroom safe and peaceful",
     ] },
   { name: "Micah Kristoffer Bajuyo", role: "PIO", roleFull: "Public Information Officer",
-    photo: "", poster: "assets/officers/posters/bajuyo.jpg",
+    photo: "", poster: "assets/officers/posters/bajuyo-v2.jpg",
     duties: [
       "Shares announcements and updates with the section",
       "Manages the section's page and group chats",
@@ -67,7 +67,7 @@ const OFFICERS = [
       "Documents and promotes section events and achievements",
     ] },
   { name: "Victor Joseph Lacanienta", role: "Project Manager",
-    photo: "assets/officers/lacanienta.jpg", poster: "assets/officers/posters/lacanienta.jpg",
+    photo: "assets/officers/lacanienta.jpg", poster: "assets/officers/posters/lacanienta-v2.jpg",
     duties: [
       "Plans and manages the section's projects and activities",
       "Sets timelines, assigns tasks and tracks progress",
@@ -75,7 +75,7 @@ const OFFICERS = [
       "Built and maintains the 2ONE website",
     ] },
   { name: "Jamilla Kassandra Cruz", role: "Support Officer",
-    photo: "assets/officers/cruz-cosmic-2.jpg", poster: "assets/officers/posters/cruz-2026b.jpg",
+    photo: "assets/officers/cruz-cosmic-2.jpg", poster: "assets/officers/posters/cruz-2026b-v2.jpg",
     duties: [
       "Supports the officers in carrying out their tasks",
       "Helps prepare materials and logistics for section activities",
@@ -207,9 +207,9 @@ const MEMORIES = [
    icon: any emoji or symbol                                         */
 const ACCOMPLISHMENTS = [
   { date: "2026", icon: "🪐", title: "2ONE Is Born",
-    desc: "BSIS 2-1 officially became 2ONE, with a brand-new cosmic identity." },
+    desc: "Our section officially became 2ONE, with a brand-new cosmic identity." },
   { date: "2026", icon: "⭐", title: "New Set of Class Officers Elected",
-    desc: "Nine officers were elected to lead BSIS 2-1 for A.Y. 2026–2027." },
+    desc: "Nine officers were elected to lead 2ONE for A.Y. 2026–2027." },
   { date: "CCS Days 2026", icon: "🏆", title: "1st Place · Attire and Lightstick Competition",
     desc: "Arabella Greyzs Tucay brought home 1st place in the Attire and Lightstick Competition at CCS Days 2026." },
   { date: "2026", icon: "🎓", title: "All SAD Groups Defended",

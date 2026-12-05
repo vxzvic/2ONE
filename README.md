@@ -2,7 +2,7 @@
 
 <img src="assets/logo.png" alt="2ONE" width="420" />
 
-### BSIS 2-1 · The Official Section Website
+### The Official 2ONE Website
 
 *One section. One orbit. Infinite possibilities.* ✦
 
@@ -25,7 +25,7 @@
 
 ## 🪐 About
 
-**2ONE** is BSIS 2-1, a section of future systems thinkers, builders, and dreamers. This site collects our class officers, memories, accomplishments, and the countdown to graduation in one place, styled in our purple cosmic theme.
+**2ONE** is a section of future systems thinkers, builders, and dreamers. This site collects our class officers, memories, accomplishments, and the countdown to graduation in one place, styled in our purple cosmic theme.
 
 ## 📸 Preview
 
@@ -190,9 +190,8 @@ Hosted on **GitHub Pages** from the `main` branch. Every push to `main` goes liv
 
 <div align="center">
 
-Made with 💜 by **2ONE · BSIS 2-1**
+Made with 💜 by **2ONE**
 
-*University of Rizal System · College of Computer Studies*
 
 ✦ &nbsp; Class of 2029 &nbsp; ✦
 
