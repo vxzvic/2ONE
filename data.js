@@ -10,7 +10,7 @@
    duties: the responsibilities listed in the pop-up                      */
 const OFFICERS = [
   { name: "Ellysa Joseine Satira", role: "President",
-    photo: "assets/officers/satira-2026.jpg", poster: "assets/officers/posters/satira.jpg",
+    photo: "assets/officers/satira-cosmic-r.jpg", poster: "assets/officers/posters/satira.jpg",
     duties: [
       "Leads the section and presides over all class meetings",
       "Represents BSIS 2-1 to the faculty, the department and student organizations",
